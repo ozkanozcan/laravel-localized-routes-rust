@@ -1,6 +1,6 @@
 [package]
 name = "laravel-localized-routes"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -22,7 +22,7 @@ laravel = ["dep:laravel-rust", "dep:serde"]
 minijinja = ["laravel", "laravel-rust/minijinja"]
 
 [dependencies]
-laravel-rust = { version = "0.1", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1, <0.3", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = "1"
 thiserror = "2"
