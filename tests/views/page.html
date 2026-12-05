@@ -1,0 +1,9 @@
+<html lang="{{ locale() }}" dir="{{ direction() }}">
+name={{ locale_name() }} native={{ locale_native() }} script={{ locale_script() }} regional={{ locale_regional() }}
+{% for entry in locales() %}[{{ entry.code }}|{{ entry.url_code }}|{{ entry.native }}|{{ entry.url }}|{{ entry.current }}]{% endfor %}
+localized={{ localized_url("es") }}
+localized_other={{ localized_url("tr", "http://localhost/en/about") }}
+localize={{ localize_url("/logout") }}
+non={{ non_localized_url() }}
+route={{ route_url("es", "routes.view", {"id": 5}) }}
+none={{ route_url("es", "routes.unknown") }}

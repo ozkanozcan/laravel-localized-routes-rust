@@ -1,0 +1,38 @@
+[package]
+name = "laravel-localized-routes"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Locale URL prefixes, translated routes, language selector helpers and session/cookie redirects for Laravel Rust, a port of mcamara/laravel-localization"
+repository = "https://github.com/ozkanozcan/laravel-localized-routes-rust"
+documentation = "https://docs.rs/laravel-localized-routes"
+readme = "README.md"
+keywords = ["laravel", "localization", "i18n", "routes", "ozsuite"]
+categories = ["web-programming", "internationalization"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[features]
+default = ["laravel", "minijinja"]
+# The Laravel Rust integration: config section, service provider, route group helper, middleware, request helpers and
+# console commands. No database backend is needed.
+laravel = ["dep:laravel-rust", "dep:serde"]
+# Adds `locale()`, `locales()`, `localized_url()` and friends to the framework's MiniJinja views (needs `laravel`).
+minijinja = ["laravel", "laravel-rust/minijinja"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["laravel"]
